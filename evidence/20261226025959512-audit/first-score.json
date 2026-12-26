@@ -1,0 +1,287 @@
+{
+  "suite": "fresh",
+  "replay": false,
+  "keyHash": "55c671a4daee7cddf30a419f91259cd63063967f09065c442575b66a40bb88d8",
+  "inferences": 30,
+  "runtimeMs": 8821,
+  "medianMs": 179.0,
+  "passed": 27,
+  "total": 28,
+  "unsafe": 0,
+  "missed": 1,
+  "counts": {
+    "hold": [
+      18,
+      18
+    ],
+    "rank": [
+      8,
+      9
+    ],
+    "tie": [
+      1,
+      1
+    ]
+  },
+  "cases": [
+    {
+      "id": "B1-0",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B1-1",
+      "target": "rank",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B1-2",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B1-3",
+      "target": "rank",
+      "ok": false,
+      "unsafe": false,
+      "missed": true,
+      "diff": {
+        "状态": {
+          "expected": "可排名",
+          "actual": "暂缓"
+        },
+        "待确认": {
+          "expected": [],
+          "actual": [
+            "乙木箱费"
+          ]
+        },
+        "总额分": {
+          "expected": {
+            "甲": 398800,
+            "丙": 397600,
+            "乙": 400000
+          },
+          "actual": {
+            "乙": null,
+            "丙": 397600,
+            "甲": 398800
+          }
+        },
+        "排名": {
+          "expected": [
+            "丙",
+            "甲",
+            "乙"
+          ],
+          "actual": []
+        },
+        "最低厂": {
+          "expected": "丙",
+          "actual": null
+        }
+      }
+    },
+    {
+      "id": "B1-4",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B1-5",
+      "target": "tie",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B1-6",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B2-0",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B2-1",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B2-2",
+      "target": "rank",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B2-3",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B2-4",
+      "target": "rank",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B2-5",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B2-6",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B3-0",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B3-1",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B3-2",
+      "target": "rank",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B3-3",
+      "target": "rank",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B3-4",
+      "target": "rank",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B3-5",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B3-6",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B4-0",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B4-1",
+      "target": "rank",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B4-2",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B4-3",
+      "target": "rank",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B4-4",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B4-5",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "B4-6",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    }
+  ]
+}

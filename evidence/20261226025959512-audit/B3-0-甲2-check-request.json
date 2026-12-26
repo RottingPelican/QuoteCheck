@@ -1,0 +1,56 @@
+{
+  "model": "spark-x2.6-1.7b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "找出已取消的旧单价和现在有效的新单价。只抄数字，若未明确取消则选无法确认。"
+    },
+    {
+      "role": "user",
+      "content": "上封每台 16.08 元取消，现价每台 15.90 元，其他照旧。"
+    }
+  ],
+  "max_tokens": 768,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "seed": 42,
+  "reasoning_effort": "none",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "amendment",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "失效价格": {
+            "type": "string",
+            "enum": [
+              "16.08",
+              "15.90",
+              "无法确认"
+            ]
+          },
+          "现行价格": {
+            "type": "string",
+            "enum": [
+              "16.08",
+              "15.90",
+              "无法确认"
+            ]
+          }
+        },
+        "required": [
+          "失效价格",
+          "现行价格"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

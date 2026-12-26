@@ -1,0 +1,8 @@
+runtime/
+runs/
+*.gguf
+*.exe
+*.dll
+.env*
+__pycache__/
+

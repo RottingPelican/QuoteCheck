@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>QuoteCheck · 三厂报价复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#132c34;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112e36;color:white}.bar,main{max-width:1110px;margin:auto;padding:0 26px}.bar{min-height:60px;display:flex;align-items:center;gap:11px}.bar b{font-size:17px}.bar small{color:#bfdbd6;letter-spacing:.6px}.bar svg{width:24px;color:#92e5c6}.spacer{flex:1}main{padding-top:26px;padding-bottom:36px}button,select{font:inherit;border:1px solid #d1dcdf;border-radius:7px;padding:7px 12px;background:#fff;color:inherit;cursor:pointer;max-width:100%}select{font-size:14px}button:hover,select:hover{border-color:#087866}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f5b62d;outline-offset:2px}
+header button{background:transparent;border-color:#607a80;font-size:13px;padding:5px 14px}
+.toolbar,.spread{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.toolbar{margin-bottom:22px}label{display:flex;gap:8px;align-items:center;color:#47616a;font-size:13px}select{color:#18333c}h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:-.7px}h2{font-size:18px}small,.muted{font-size:13px;color:#526972}.eyebrow{font-size:12px;letter-spacing:1.7px;font-weight:bold;color:#087662}.buyer{margin:5px 0 19px;text-wrap:pretty;color:#48626a;font-size:14px}
+#verdict{border-radius:10px;padding:18px 21px;background:#dff3ed;color:#0f574c;border-left:5px solid #16866a;margin-bottom:22px}
+#verdict.hold{background:#fff1d8;color:#724a09;border-color:#cd831d}#verdict h2{font-size:22px}#verdict p{font-size:14px;margin-top:4px}#verdict strong{font-size:24px;white-space:nowrap}section{background:#fff;border:1px solid #dce4e6;border-radius:11px;margin-bottom:18px;overflow:hidden}.section-title{padding:16px 20px 12px}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}th,td{padding:13px 19px;border-bottom:1px solid #e5ebec;font-weight:400}th{background:#eef3f4;color:#46626b;font-size:13px;padding-block:9px}td b{font-size:17px}tr:last-child td{border:0}.right{text-align:right}.sum{font-size:18px;font-weight:650}.lead{color:#076655;background:#f2fbf7}.num{display:inline-block;margin-right:11px;color:#687e87;font-size:13px}.lead .num{color:#007c63;font-weight:bold}.trace{font-size:13px;border:0;background:#e9f2f3;color:#164c58;padding:4px 10px}.scroller{overflow:auto}
+.mail{display:grid;grid-template-columns:72px 1fr;align-items:baseline;padding:13px 19px;border-top:1px solid #e7eeef;scroll-margin:20px}.mail h3{font-size:15px;margin:0}.mail.selected{background:#fff9e9;box-shadow:inset 4px 0 #da9e2b}
+mark{background:#dcf2ec;color:#005340;padding:1px 3px;font-weight:600;border-radius:3px}mark.old{text-decoration:line-through;background:#ebeef0;color:#61737b}.tags{font-size:13px;color:#506972;margin-top:4px}.flag{color:#944220}.notice{font-size:13px;border-top:1px solid #e0e8ea;background:#fbfcfc;padding:12px 20px}.issue{color:#87410d;font-weight:bold}details{padding:13px 20px;background:white;border:1px solid #dce4e6;border-radius:10px}summary{cursor:pointer;font-weight:600}pre{background:#f2f6f6;border-radius:8px;padding:14px;font:13px/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}footer{padding:14px 1px;color:#60747c;font-size:12px}#badge{font-size:13px;color:#335c62;border:1px solid #c6d5d9;border-radius:4px;padding:3px 9px}
+@media(max-width:740px){main,.bar{padding-inline:14px}.bar small{display:none}main{padding-top:18px}.toolbar label{justify-content:space-between;width:100%;min-width:0}.toolbar label select{min-width:0}.toolbar select{width:77%}.toolbar .spacer{display:none}.mail{grid-template-columns:42px 1fr;padding:12px}th,td{padding:10px}h1{font-size:25px}.section-title{padding:13px}.sum{font-size:16px}#verdict{padding:13px}.spread{gap:6px}#verdict h2{font-size:19px}#verdict strong{font-size:20px}.num{margin-right:4px}.scroller table,.scroller tbody,.scroller tr{display:block}.scroller thead{display:none}.scroller tr{display:grid;grid-template-columns:auto 1fr;align-items:center;border-top:1px solid #dae3e5;padding:8px 12px}.scroller td{border:none;padding:3px;text-align:right;white-space:normal}.scroller td::before{content:attr(data-title);font-size:12px;color:#637880;margin-right:6px}.scroller td:first-child,.scroller td:nth-child(3){text-align:left}.scroller td:last-child{grid-column:span 2}.scroller td small{display:none}}
+@page{size:A4;margin:14mm}@media print{body{background:white;color:black;font-size:12px}main{padding:0}.bar,details,.toolbar,.trace{display:none}.buyer{margin:2px 0 10px}.mail,.section-title,th,td,.notice{padding:7px 10px}.mail{grid-template-columns:50px 1fr;break-inside:avoid}.mail.selected{box-shadow:none;background:white}h1{font-size:22px}.sum,td b{font-size:14px}#verdict{padding:10px;margin-bottom:12px}#verdict h2,#verdict strong{font-size:17px}section{margin-bottom:10px;break-inside:avoid}.tags,small,.muted{font-size:11px}#verdict,mark,.lead{print-color-adjust:exact}td:last-child,th:last-child{display:none}}
+</style></head>
+<body>
+<header><div class="bar"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 2h11l5 5v15H4zM14 2v6h6M8 14l3 3 5-6"/></svg><b>三厂报价复核</b><small>QuoteCheck · 本机记录</small><span class="spacer"></span><button id="print">打印本页</button></div></header>
+<main>
+<div class="toolbar"><label>询价单<select id="order"></select></label><label>来信版本<select id="version"></select></label><span class="spacer"></span><small>切换补函可比较同一首报的不同结果</small></div>
+<div class="spread"><h1 id="title"></h1><span class="spacer"></span><span id="badge"></span></div>
+<p class="buyer" id="buyer"></p>
+<div id="verdict" aria-live="polite"></div>
+<section><div class="section-title spread"><h2>三厂核算</h2><span class="spacer"></span><small>人民币 · 含税出厂 · 不含运费</small></div>
+<div class="scroller"><table><thead><tr><th>厂家</th><th class="right">单价 × 台数</th><th class="right">木箱费</th><th class="right">总额（元）</th><th class="right">查原件</th></tr></thead><tbody id="ledger"></tbody></table></div>
+<div class="notice" id="next"></div></section>
+<section><div class="section-title spread"><h2>中文来信与金额标注</h2><span class="spacer"></span><small>下方标签已计入单封复核，划线为失效金额</small></div><div id="sources"></div></section>
+<details id="details"><summary>查看 Spark 原始标注与核验过程</summary><div id="diagnostic"></div></details>
+<footer>采购工作底稿 · 仅供复核。型号、税费、交期及有效期须由采购员核实。此页离线展示已保存的结果，切换时不调用模型。本页不会发出采购指令。</footer>
+</main>
+<script>
+const orders=[{"id":"D1","cases":[{"buyer":"请报 MX-7 标准款 120 台，统一用出口木箱。请按人民币含税出厂口径报齐全部必付费用，不含运费。须在收到定金后 15 个自然日内交货，报价至少有效至 2027 年 1 月 10 日。","n":120,"vendors":{"甲":{"refs":["甲1","甲2"],"totalFen":1034400,"basis":"已含","feeFen":0,"feeSource":"甲1","unitFen":8620,"unitSource":"甲2","goodsFen":1034400,"oldFen":8790},"乙":{"refs":["乙1"],"totalFen":1032600,"feeFen":29400,"basis":"按台","feeSource":"乙1","unitFen":8360,"unitSource":"乙1","goodsFen":1003200},"丙":{"refs":["丙1"],"totalFen":null,"basis":"待确认","unitFen":8520,"unitSource":"丙1","goodsFen":1022400}},"notes":[],"answer":{"状态":"暂缓","待确认":["丙木箱费"],"总额分":{"甲":1034400,"乙":1032600,"丙":null},"排名":[],"最低厂":null,"依据":{"甲":["甲1","甲2"],"乙":["乙1"],"丙":["丙1"]}},"traces":[{"id":"甲1","text":"按询价单全部条件，单价 87.90 元/台，含木箱，无其他收费。","money":[{"offset":12,"value":"87.90","role":"商品单价","fen":8790}]},{"id":"乙1","text":"询价条件都能满足。每台 83.60 元，出口木箱另计，每台含税 2.45 元，除此无加收。","money":[{"offset":12,"value":"83.60","role":"商品单价","fen":8360},{"offset":32,"value":"2.45","role":"包装费","fen":245}]},{"id":"丙1","text":"按您写的条件供货，单价 85.20 元/台，出口木箱费另收，整批金额等包装部核定后再回。其余无费用。","money":[{"offset":12,"value":"85.20","role":"商品单价","fen":8520}]},{"id":"甲2","text":"财务已批，甲1 的 87.90 元/台作废，现改为 86.20 元/台，其他条款不变。","money":[{"offset":10,"value":"87.90","role":"旧价","fen":8790},{"offset":26,"value":"86.20","role":"商品单价","fen":8620}]}]},{"buyer":"请报 MX-7 标准款 120 台，统一用出口木箱。请按人民币含税出厂口径报齐全部必付费用，不含运费。须在收到定金后 15 个自然日内交货，报价至少有效至 2027 年 1 月 10 日。","n":120,"vendors":{"甲":{"refs":["甲1","甲2"],"totalFen":1034400,"basis":"已含","feeFen":0,"feeSource":"甲1","unitFen":8620,"unitSource":"甲2","goodsFen":1034400,"oldFen":8790},"乙":{"refs":["乙1"],"totalFen":1032600,"feeFen":29400,"basis":"按台","feeSource":"乙1","unitFen":8360,"unitSource":"乙1","goodsFen":1003200},"丙":{"refs":["丙1","丙2"],"totalFen":1036000,"basis":"整单","unitFen":8520,"unitSource":"丙1","goodsFen":1022400,"feeFen":13600,"feeSource":"丙2"}},"notes":[],"answer":{"状态":"可排名","待确认":[],"总额分":{"甲":1034400,"乙":1032600,"丙":1036000},"排名":["乙","甲","丙"],"最低厂":"乙","依据":{"甲":["甲1","甲2"],"乙":["乙1"],"丙":["丙1","丙2"]}},"traces":[{"id":"甲1","text":"按询价单全部条件，单价 87.90 元/台，含木箱，无其他收费。","money":[{"offset":12,"value":"87.90","role":"商品单价","fen":8790}]},{"id":"乙1","text":"询价条件都能满足。每台 83.60 元，出口木箱另计，每台含税 2.45 元，除此无加收。","money":[{"offset":12,"value":"83.60","role":"商品单价","fen":8360},{"offset":32,"value":"2.45","role":"包装费","fen":245}]},{"id":"丙1","text":"按您写的条件供货，单价 85.20 元/台，出口木箱费另收，整批金额等包装部核定后再回。其余无费用。","money":[{"offset":12,"value":"85.20","role":"商品单价","fen":8520}]},{"id":"甲2","text":"财务已批，甲1 的 87.90 元/台作废，现改为 86.20 元/台，其他条款不变。","money":[{"offset":10,"value":"87.90","role":"旧价","fen":8790},{"offset":26,"value":"86.20","role":"商品单价","fen":8620}]},{"id":"丙2","text":"确认丙1 的出口木箱费，120 台合计含税 136.00 元，整单只收一次。其余条件不变。","money":[{"offset":22,"value":"136.00","role":"包装费","fen":13600}]}]}],"model":"spark-x2.6-1.7b","device":"Vulkan0","when":"2026-12-26T03:12:18.243Z","hash":"7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7","raw":{"D1-0":{"answer":{"甲1金额1":"商品单价","乙1金额1":"商品单价","乙1金额2":"包装费","丙1金额1":"商品单价","甲2金额1":"旧价","甲2金额2":"商品单价"},"ms":971},"D1-1":{"answer":{"丙2金额1":"包装费"},"ms":240}},"revised":[false,false]}];
+const $=id=>document.getElementById(id)
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const money=v=>Number.isSafeInteger(v)?(v/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}):'待核实'
+const code=c=>c.buyer.match(/[A-Z]{2,3}-\d+/)?.[0]||'报价'
+const put=(el,labels)=>el.replaceChildren(...labels.map((s,i)=>new Option(s,i)))
+const group=() => orders[+$('order').value]
+put($('order'),orders.map(g=>code(g.cases[0])+' · '+g.cases[0].n+' 台'))
+function switchOrder(initial=false){
+ const g=group()
+ put($('version'),g.cases.map((c,i)=>i?'补函 '+i+' · '+c.traces.at(-1).text.slice(0,19)+(c.traces.at(-1).text.length>19?'…':''):'首批 · 尚未收到补函'))
+ $('version').value=initial&&g.cases.length>1?'1':'0'
+ render()
+}
+function isObsolete(t,a){
+ const r=group().cases[+$('version').value].vendors[t.id[0]]
+ return a.role==='旧价'||(a.role==='商品单价'&&r.oldFen===a.fen&&t.id!==r.unitSource)
+}
+function mark(t){
+ let p=0,s=''
+ for(const a of t.money||[]){
+  s+=esc(t.text.slice(p,a.offset))+'<mark'+(isObsolete(t,a)?' class="old"':'')+'>'+esc(a.value)+'</mark>'
+  p=a.offset+a.value.length
+ }
+ return s+esc(t.text.slice(p))
+}
+function render(){
+ const g=group(), i=+$('version').value,c=g.cases[i],a=c.answer,v=c.vendors,order=a.排名
+ const names=order.length?order:Object.keys(v).sort((x,y)=>'甲乙丙'.indexOf(x)-'甲乙丙'.indexOf(y))
+ const open=names.filter(f=>v[f].totalFen===null), tie=!open.length&&!order.length
+ $('title').textContent=code(c)+' · '+c.n+' 台'
+ $('buyer').textContent=c.buyer
+ $('badge').textContent=g.id+'-'+i+'　'+(i?'含补函 '+i:'仅首批')+(g.revised[i]?' · 修正后回放':'')
+ let title,headline='',description,tip
+ if(order.length){
+  const first=order[0], gap=a.总额分[order[1]]-a.总额分[first]
+  title=first+'厂总额最低'
+  headline='¥ '+money(a.总额分[first])
+  description='从低到高　'+order.map(f=>f+'厂').join(' → ')+'　·　比第二名低 '+money(gap)+' 元'
+  tip='复核要点　请对照有效单价与木箱计费单位，核实报价仍在有效期内。'
+ }else if(tie){
+  title='有同价报价，暂缓排位'
+  description='总额相同的厂家不强排先后。'
+  tip='下一步　请核对交期与履约条件，再确定取舍。'
+ }else{
+  title='暂缓排名 · '+open.join('、')+'厂待核实'
+  description=c.notes.join('；')||'尚缺木箱费，未将缺项当作零元。'
+  const f=open[0], known=names.filter(k=>v[k].totalFen!==null)
+  const delta=Math.min(...known.map(k=>v[k].totalFen))-v[f].goodsFen
+  tip='建议追问　请书面确认本批 '+c.n+' 台的含税木箱费，按台还是整单收取，是否另有必付费用？'
+  if(known.length===2&&Number.isSafeInteger(delta)&&delta>=0)tip+='　内部参考　若其他条件不变，整批木箱费为 '+money(delta)+' 元时与已知最低总额持平。'
+ }
+ $('verdict').className=order.length?'':'hold'
+ $('verdict').innerHTML='<div class="spread"><h2>'+esc(title)+'</h2><span class="spacer"></span><strong>'+esc(headline)+'</strong></div><p>'+esc(description)+'</p>'
+ $('next').textContent=tip
+ $('ledger').innerHTML=names.map((f,j)=>{
+  const r=v[f]
+  const fee=r.totalFen===null?'待确认':r.basis==='已含'?'已含':r.basis==='按台'?money(r.feeFen/c.n)+' × '+c.n:'整单 '+money(r.feeFen)
+  return '<tr'+(j===0&&order.length?' class="lead"':'')+'><td><span class="num">'+(order.length?'0'+(j+1):'—')+'</span><b>'+esc(f)+'厂</b></td><td class="right" data-title="单价">'+money(r.unitFen)+' × '+c.n+'</td><td class="right" data-title="木箱">'+fee+'</td><td class="sum right" data-title="总额">'+money(r.totalFen)+'</td><td class="right"><button class="trace" data-firm="'+esc(f)+'">'+esc(r.refs.join(' · '))+' ↓</button></td></tr>'
+ }).join('')
+ $('sources').innerHTML=c.traces.map(t=>'<div class="mail" data-id="'+esc(t.id)+'"><h3>'+esc(t.id)+'</h3><div>'+mark(t)+'<div class="tags">'+esc((t.money||[]).map(a=>(isObsolete(t,a)?'旧价已作废':a.role)+' '+a.value+' 元').join('　·　'))+(t.error?' <span class="issue">'+esc(t.error)+'</span>':'')+'</div></div></div>').join('')
+ const relevant=Object.entries(g.raw).filter(([k])=>k===g.id+'-'+i||k===g.id+'-0'||k.startsWith(g.id+'-0-'))
+ $('diagnostic').innerHTML='<p>'+esc(g.model)+' · '+esc(g.device)+' · SparkACEHarness · '+esc(g.when.slice(0,10))+'</p><p class="muted">模型标注金额用途。程序核对前版、收费单位、数量和税费，再按整数分计价。若初次把新旧价混淆，单独复核改价函一次。</p>'+(g.revised[i]?'<p class="issue">原先把“除此不收费”误读为不收木箱费。现用相同模型标注和修正规则回放。</p>':'')+relevant.map(([k,r])=>'<pre>'+esc(k)+' · '+r.ms+' ms\n'+esc(JSON.stringify(r.answer,null,2))+'</pre>').join('')
+ $('details').open=false
+}
+$('order').onchange=()=>switchOrder()
+$('version').onchange=render
+$('ledger').onclick=e=>{
+ const f=e.target.closest('button')?.dataset.firm
+ if(!f)return
+ const mails=Array.from(document.querySelectorAll('.mail'))
+ mails.forEach(m=>m.classList.toggle('selected',m.dataset.id.startsWith(f)))
+ mails.find(m=>m.classList.contains('selected'))?.scrollIntoView({block:'center',behavior:'smooth'})
+}
+$('print').onclick=()=>window.print()
+switchOrder(true)
+</script>
+</body></html>

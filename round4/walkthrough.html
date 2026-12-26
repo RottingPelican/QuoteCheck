@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>QuoteCheck · 三厂报价复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152f34;background:#f6f5f0;font:16px/1.55 'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+header{background:#113539;color:white}main,.bar,nav,footer{width:min(1200px,93%);margin:auto}.bar,footer,.row,nav,.logo{display:flex;align-items:center;gap:16px}.bar{height:66px}.logo{gap:9px;font-size:22px;font-weight:700;letter-spacing:-.7px}.logo svg{color:#92e4ba}.bar small{color:#bcdbd5;font-size:14px}.push{margin-left:auto}a{color:#006758;text-decoration-thickness:1px;text-underline-offset:4px}header a{color:white;text-decoration:none;font-size:14px}header a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fea638;outline-offset:3px}
+nav{justify-content:space-between;gap:0;border-bottom:1px solid #c8d5cf}nav a{padding:17px 8px 14px;font-size:15px;color:#48615f;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;font-weight:600}nav a span{font:13px Consolas,monospace;margin-right:9px}nav a[aria-current=step]{border-color:#00735f;color:#006554}nav a:hover{color:#008065}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3vw,40px);letter-spacing:-1.2px;line-height:1.24}h2{font-size:21px;letter-spacing:-.3px}h3{font-size:17px}.heading{margin:26px 0 22px}.heading p{font-size:17px;color:#47635f;margin-top:6px}.serial{font:700 13px Consolas,monospace;color:#076957;letter-spacing:1.8px;margin-bottom:10px}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:stretch}.grid.even{grid-template-columns:1fr 1fr}.grid.left{grid-template-columns:1fr 1.45fr}.stack{display:flex;flex-direction:column;gap:16px}.box{padding:22px 24px;background:white;border:1px solid #d6dfda;border-radius:12px;min-width:0}.stack>.box:last-child{flex:1}.dark{background:#143a3f;color:#fff;border-color:#143a3f}.mint{background:#dbf2e7;border-color:#bddfce;color:#0b594b}.sand{background:#feedd3;border-color:#efdbb0;color:#784411}.hot{color:#a54f13}.sub{color:#4a6363;font-size:14px}.dark .sub{color:#bbdcd5}.dark a{color:#b7eed5}strong{font-weight:700}.mega{font-size:40px;line-height:1.2;font-weight:650;letter-spacing:-1.1px;margin:10px 0}.box p+p,.box h2+p,.box h3+p{margin-top:8px}.rule{height:1px;background:currentColor;opacity:.17;margin:17px 0}.tag{border:1px solid currentColor;padding:3px 9px;border-radius:6px;font-size:12px;letter-spacing:.5px;font-weight:600}.mono,code,pre{font-family:Consolas,'Microsoft YaHei',monospace}.mono{font-size:14px}pre{background:#0d2c30;color:#bcf4d6;border-radius:7px;font-size:15px;padding:13px 15px;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin:13px 0}
+.mail{display:grid;grid-template-columns:51px 1fr;gap:10px;padding:16px 0;border-bottom:1px solid #d8e3dd}.mail:last-child{border-bottom:0;padding-bottom:0}.mail b{color:#0a6959}.mail span{font-size:16px}.mail i{display:block;color:#506663;font:14px/1.45 'Segoe UI',sans-serif;margin-top:5px}mark{background:#dcf0e5;color:#00604e;border-radius:3px;padding:1px 2px}.amber{background:#ffebc6;color:#85430d}
+table{border-collapse:collapse;width:100%;margin:10px 0;white-space:nowrap}td,th{text-align:right;padding:14px 6px;border-bottom:1px solid #d8e3dd}th{font-weight:500;color:#526867;font-size:14px}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:700}tr.winner{background:#e3f5ec;color:#00564a}tbody tr:last-child td{border:0}small{font-size:13px}.hscroll{overflow:auto}.kv{display:grid;grid-template-columns:36% 1fr;gap:10px;padding:11px 0;border-bottom:1px solid #d8e3dd;font-size:15px}.kv:last-child{border:0}.kv span{color:#4b6464}.kv b{word-break:break-word}.trace{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}.flow{margin-top:16px;display:flex;gap:12px;align-items:center;padding:13px 18px;background:#e5ebe6;border-radius:7px;color:#294b46;font-size:15px}.flow b{white-space:nowrap}.controls{display:flex;gap:7px;flex-wrap:wrap}button,.button{cursor:pointer;font:inherit;border:1px solid #bdcec6;color:#155248;background:white;border-radius:6px;padding:7px 11px;text-decoration:none;display:inline-block}button:hover,.button:hover{background:#e3f4ec}.button.primary{background:#006756;color:#fff;border-color:#006756}.button.primary:hover{background:#064238}input[type=range]{width:100%;accent-color:#047561;margin:13px 0}.mini{font-size:14px}footer{padding:18px 0 22px;color:#4a6260;font-size:14px;border-top:1px solid #c9d5cd;margin-top:22px}footer .button{font-size:15px}#prev{text-decoration:none}#prev[hidden]+#next{margin-left:auto}.rating{display:flex;gap:18px;align-items:center}.rating .mega{font-size:34px}.rating div{flex:1}
+@media(max-width:920px){.grid,.grid.even,.grid.left{grid-template-columns:1fr}.bar small{display:none}nav{overflow:auto;gap:12px}.box{padding:18px}.heading{margin:20px 0}h1{letter-spacing:0}.bar{gap:12px}.bar a{font-size:13px}.heading p{font-size:15px}.mega{font-size:32px}footer{flex-wrap:wrap}footer .sub{width:100%}.flow{align-items:flex-start;flex-direction:column}.row{flex-wrap:wrap;gap:8px}.rating{flex-wrap:wrap}.rating div{min-width:120px}table{font-size:14px}.mail{grid-template-columns:38px 1fr}.kv{grid-template-columns:1fr;gap:3px}.navlink{display:none}nav a{font-size:14px}nav a span{margin-right:5px}.logo{font-size:20px}body{font-size:15px}}
+@media print{header,nav,footer,.controls,input{display:none}.grid,.grid.left,.grid.even{grid-template-columns:1fr}.box{break-inside:avoid}body{font-size:13px}*{print-color-adjust:exact}}
+</style></head><body>
+<header><div class="bar"><div class="logo"><svg width="28" height="30" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 8 15 2 28 8 15 15Z M2 8v15l13 7 13-7V8M15 15v15M8 5l13 7v6"/></svg>QuoteCheck</div><small>三厂报价复核　/　SparkACEHarness</small><a class="push navlink" href="evidence/portable/review.html">本次交付页 ↗</a><a href="orders.html">全部 44 个状态 ↗</a></div></header>
+<nav aria-label="核验步骤" id="nav"></nav><main id="main"></main>
+<footer><span class="sub">自编中文邮件 · 本机实测记录 · 切换页面不调用模型</span><a id="prev" class="push"></a><a id="next" class="button primary"></a></footer>
+<script>
+const d=/*SNAPSHOT*/, $=id=>document.getElementById(id)
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const money=v=>v==null?'待确认':(v/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+const r=d.run, start=d.cases[0], end=d.cases[1], v=end.vendors, q=d.original, a=end.answer, B=v.乙.totalFen, C=v.丙.goodsFen, limit=B-C
+const pages=['来信','本地标注','暂缓排名','补函到达','逐项核算','失败与复验']
+const ids=['inbox','trace','hold','update','check','limits']
+const kv=(x,y)=>'<div class="kv"><span>'+x+'</span><b>'+y+'</b></div>'
+const line=(h,t)=>'<div class="flow"><b>'+h+'</b><div>'+t+'</div></div>'
+const box=(s,c='')=>'<section class="box '+c+'">'+s+'</section>'
+const stack=(...s)=>'<div class="stack">'+s.join('')+'</div>'
+const grid=(a,b,c='')=>'<div class="grid '+c+'">'+a+b+'</div>'
+const heading=(step,title,en)=>'<div class="heading"><div class="serial">0'+step+' / 06　·　'+(step===6?'RK-18　/　EVALUATION':'MX-7　/　120 UNITS')+'</div><h1>'+title+'</h1><p lang="en">'+en+'</p></div>'
+const mail=([id,t],en)=>'<div class="mail"><b>'+id+'</b><span>'+esc(t).replace(/\d+\.\d{2}/g,n=>'<mark>'+n+'</mark>').replace('整批金额等包装部核定后再回','<mark class="amber">整批金额等包装部核定后再回</mark>')+'<i>'+en+'</i></span></div>'
+const fee=x=>x.basis==='按台'?money(x.feeFen/end.n)+' × '+end.n:x.basis==='已含'?'已含':x.basis==='待确认'?'未报':'整单 '+money(x.feeFen)
+function table(c){
+ const ranks=c.answer.排名, names=ranks.length?ranks:['甲','乙','丙']
+ return '<div class="hscroll"><table><thead><tr><th>厂商</th><th>单价 × 台数</th><th>木箱费</th><th>含税总额</th></tr></thead><tbody>'+names.map(f=>{const t=c.vendors[f];return '<tr class="'+(f===ranks[0]?'winner':'')+'"><td><b>'+f+'厂</b></td><td>'+money(t.unitFen)+' × '+c.n+'</td><td>'+fee(t)+'</td><td>'+money(t.totalFen)+'</td></tr>'}).join('')+'</tbody></table></div>'
+}
+function inbox(){
+ return heading(1,'三家工厂都回了信，能选最低价吗？','Three suppliers replied. One revised its price, one bills per unit for crating, and one fee is still missing.')+
+ grid(box('<div class="row"><h2>首批来信</h2><span class="push tag">4 封 · 按到达顺序</span></div>'+q.first.map((m,i)=>mail(m,['A includes the crate.','B charges extra for every unit.','C will quote the full crating fee later.','A withdraws the old price. Other terms stand.'][i])).join('')),
+ stack(box('<h2>采购员的询价单</h2><p>'+esc(q.buyer)+'</p><div class="rule"></div><div class="row"><b>对齐口径</b><span>人民币 · 含税 · 不含运费</span></div>','dark'),
+ box('<h2>核对前先定三条标准</h2>'+kv('改价','留存旧值，仅使用明确的新价')+kv('另计','区分每台收费与整单一次收费')+kv('缺项或并列','保留已知金额，暂缓完整排名')+'<p class="sub">此时还没有丙厂第二封信。<a href="evidence/portable/D1-0-request.json">查看首轮请求</a></p>')))
+}
+function trace(){
+ const h=r.responses[0]
+ return heading(2,'让 Spark 判断每笔钱的用途','Local Spark labels six amounts. SparkACEHarness checks the weights, starts the server and relays the request.')+
+ grid(box('<div class="row"><h2>首轮原始输出</h2><span class="tag push">D1-0 · '+h.elapsedMs+' ms</span></div><p class="sub">Spark-X2.6-1.7B · Q4_K_M · 本地生成</p><pre>'+esc(d.raw[0])+'</pre><p>甲2 中两个金额的先后顺序有意义。第一个是作废价，第二个才是现行单价。程序回到邮件原文取数。</p><div class="rule"></div><p class="mini"><a href="evidence/portable/D1-0-raw.txt">原始输出</a>　<a href="evidence/portable/D1-0-result.json">原文位置与核算记录</a></p>','dark'),
+ box('<h2>SparkACEHarness 执行记录</h2>'+kv('verifyModelFile','文件大小与 SHA-256 匹配')+kv('LlamaRuntime','RTX 2070 · '+r.ready.device+' · 1 槽')+kv('本地网关','127.0.0.1 · 温度 0 · 流式输出')+kv('请求与生成',h.usage.prompt_tokens+' → '+h.usage.completion_tokens+' tokens')+kv('单轮结束原因',h.finish+' · 上下文 '+r.settings.contextWindow)+kv('运行版本','<span class="mono">'+r.harnessCommit.slice(0,12)+'</span>')+'<p class="sub"><a href="evidence/portable/run.json">运行清单</a>　<a href="evidence/portable/runtime.log">后端日志</a>　<a href="run.mjs">调用代码</a></p>'),'even')+
+ line('复验结果','去掉模型标注或破坏关键标签的 '+d.controls.length+' 项对照均停止排名。模型只标注，程序按整数分核算。')
+}
+function hold(){
+ return heading(3,'丙厂的木箱费还没定，三家暂不排名','The missing fee could change the winner. C and B tie at exactly CNY '+money(limit)+' in total crating charges.')+
+ grid(stack(box('<h2>首批核对结果</h2><p>采购员还不能判断哪家最便宜。丙厂的 '+money(C)+' 元仅为货款。</p>','sand'),
+ box('<h2>含税出厂价 · 元</h2>'+table(start)+'<div class="rule"></div><b>下一封应问丙厂</b><p>请确认 120 台木箱费含税合计多少元，整单收一次还是按台计费？</p>')),
+ box('<h2>哪笔费用会改变结论？</h2><div class="mega">¥ '+money(limit)+'</div><p class="sub">乙厂总额 '+money(B)+' − 丙厂货款 '+money(C)+'</p><div class="rule"></div><p><label for="fee">假设丙厂整批木箱费</label>　<b id="amt"></b></p><input id="fee" type="range" min="0" max="20000" value="'+limit+'" step="1"><div class="controls">'+[limit-1,limit,limit+1].map(i=>'<button data-fee="'+i+'">'+money(i)+'</button>').join('')+'</div><p id="outcome" aria-live="polite" style="margin-top:18px;font-size:19px;font-weight:700"></p><p class="sub">仅作敏感性试算。真实报价缺项仍为空，采购排名保持暂缓。</p>','mint'))
+}
+function update(){
+ const h=r.responses[1]
+ return heading(4,'补函写明整单只收一次，乙厂最低','C confirms a single CNY 136 charge. B now wins at CNY 10,326, just CNY 18 below A.')+
+ grid(stack(box('<h2>新增来信</h2>'+mail(q.updates[0],'C confirms the total for all 120 units.')),
+ box('<h3>第二轮原始输出 · '+h.elapsedMs+' ms</h3><pre>'+esc(d.raw[1])+'</pre><p>程序核对丙1、数量、含税和整单收费口径。只加一次，不乘 120。</p><p class="mini"><a href="evidence/portable/D1-1-request.json">请求</a>　<a href="evidence/portable/D1-1-raw.txt">原始输出</a></p>','dark')),
+ stack(box('<h2>乙厂含税出厂总额</h2><div class="mega">¥ '+money(B)+'</div><p>比甲低 '+money(v.甲.totalFen-B)+' 元，比丙低 '+money(v.丙.totalFen-B)+' 元。</p>','mint'),
+ box('<div class="row"><h2>三厂排名</h2><span class="sub push">金额单位 · 元</span></div>'+table(end)+'<a href="evidence/portable/review.html">打开这次运行生成的采购核对页 ↗</a>')),'left')
+}
+function check(){
+ return heading(5,'把每个总额核回原信','Trace each total to the quoted terms. Only a buyer can approve the supplier and the commercial terms.')+
+ box('<h2>采购员复核单</h2><div class="hscroll"><table><thead><tr><th>厂商与依据</th><th>单价（元）</th><th>货款（元）</th><th>加收木箱费（元）</th><th>总额（元）</th></tr></thead><tbody>'+a.排名.map(f=>{const t=v[f];return '<tr><td>'+f+'厂　'+t.refs.join(' · ')+'</td><td>'+(t.oldFen?'<s>'+money(t.oldFen)+'</s> → ':'')+money(t.unitFen)+'</td><td>'+money(t.goodsFen)+'</td><td>'+fee(t)+'</td><td>'+money(t.totalFen)+'</td></tr>'}).join('')+'</tbody></table></div>')+
+ '<div style="margin-top:18px">'+grid(box('<h2>用原验收器交叉核对</h2><p>首批缺项、补函后金额、顺序、最低厂和证据编号均与预写答案一致。</p><p class="mono">node verify.mjs</p><pre>'+esc(JSON.stringify(d.verification))+'</pre>','dark'),box('<h2>仍需人工确认</h2><p>型号配置、交货起算点、税费口径及有效期须回到报价原件核实。此工具不会联系供应商或下单。</p><p><a href="evidence/portable/review.html">打开可打印底稿</a>　<a href="orders.html">核对其他案例</a></p>'),'even')+'</div>'
+}
+function limits(){
+ return heading(6,'一次误拦，出在“除此不收费”','A valid fee was held for review. Replaying the same labels fixed one false hold. A separate set was tested afterward.')+
+ grid(stack(box('<h2>RK-18 · 80 台 · 乙2</h2>'+mail(['乙2',d.before.traces.at(-1).text],'The supplier charges 0.80 per unit and nothing else.')+'<p class="sub">原始标签　'+esc(JSON.stringify(d.tags))+'</p>'),
+ box('<h2>首次运行 · 错误暂缓</h2><p>程序只看见“不收费”，误以为木箱免费。原始标签已正确识别包装费。</p><p><a href="'+d.root+'B1-3-result.json">查看首次失败记录</a></p>','sand'),
+ box('<h2>修正后 · 保留原始标注回放</h2><p>只在完整句尾明确排除其他费用时消除冲突。乙厂木箱费 64 元，总额 '+money(d.after.vendors.乙.totalFen)+' 元。</p>','mint')),
+ box('<h2>分开报告三个结果</h2>'+kv('4 笔新询价','首次通过 '+d.b.passed+' / '+d.b.total+' 个状态')+kv('同一批记录','规则修正后回放通过 28 / 28')+kv('另 2 笔新询价','首次通过 '+d.c.passed+' / '+d.c.total+' 个状态')+kv('未决与并列','27 个未决、2 个并列均未强排')+'<div class="rule"></div><p>同一首报会派生多封备选补函，各状态互相关联。这些自编案例不能估计真实工厂邮件的准确率。</p><p class="sub">限三厂、中文、人民币、同口径的木箱报价。多币种、阶梯价和合同例外均需另核。</p><p><a href="orders.html">打开 44 个核对状态 ↗</a></p>'),'even')
+}
+function render(){
+ let k=Math.max(0,ids.indexOf(location.hash.slice(1)))
+ $('nav').innerHTML=pages.map((p,i)=>'<a href="#'+ids[i]+'" '+(i===k?'aria-current="step"':'')+'><span>0'+(i+1)+'</span>'+p+'</a>').join('')
+ $('main').innerHTML=[inbox,trace,hold,update,check,limits][k]()
+ $('prev').hidden=k===0
+ $('prev').href='#'+ids[k-1];$('prev').textContent='← 上一步'
+ $('next').href='#'+ids[(k+1)%6];$('next').textContent=k===5?'回到首批来信':'下一步 · '+pages[k+1]+' →'
+ if(k===2){
+   function recalc(){
+     const x=Number($('fee').value),delta=x-limit
+     $('amt').textContent='¥ '+money(x)
+     $('outcome').textContent=delta===0?'丙与乙同价，暂不分先后':(delta>0?'乙比丙低 ':'丙比乙低 ')+money(Math.abs(delta))+' 元'
+   }
+   $('fee').oninput=recalc
+   document.querySelectorAll('[data-fee]').forEach(el=>el.onclick=()=>{$('fee').value=el.dataset.fee;recalc()})
+   recalc()
+ }
+ if(innerWidth<920)$('nav').querySelector('[aria-current]').scrollIntoView({inline:'nearest',block:'nearest'})
+ window.scrollTo(0,0)
+}
+addEventListener('hashchange',render);render()
+</script></body></html>

@@ -1,0 +1,45 @@
+[
+  {
+    "suite": "original",
+    "batches": 2,
+    "answerMatch": true,
+    "controls": [
+      "held",
+      "held",
+      "held",
+      "held"
+    ]
+  },
+  {
+    "suite": "fresh",
+    "first": {
+      "passed": 27,
+      "total": 28,
+      "missed": [
+        "B1-3"
+      ],
+      "unsafe": []
+    },
+    "replay": {
+      "passed": 28,
+      "total": 28,
+      "missed": [],
+      "unsafe": []
+    }
+  },
+  {
+    "suite": "reserve",
+    "first": {
+      "passed": 14,
+      "total": 14,
+      "missed": [],
+      "unsafe": []
+    },
+    "replay": {
+      "passed": 14,
+      "total": 14,
+      "missed": [],
+      "unsafe": []
+    }
+  }
+]

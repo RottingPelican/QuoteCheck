@@ -1,0 +1,140 @@
+{
+  "suite": "reserve",
+  "replay": false,
+  "keyHash": "f6fedbd42f448e209599ce9d065e0c2ad850c4d743564fcc0556ab055877c1b6",
+  "inferences": 14,
+  "runtimeMs": 3872,
+  "medianMs": 171.0,
+  "passed": 14,
+  "total": 14,
+  "unsafe": 0,
+  "missed": 0,
+  "counts": {
+    "hold": [
+      9,
+      9
+    ],
+    "rank": [
+      4,
+      4
+    ],
+    "tie": [
+      1,
+      1
+    ]
+  },
+  "cases": [
+    {
+      "id": "C1-0",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "C1-1",
+      "target": "rank",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "C1-2",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "C1-3",
+      "target": "rank",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "C1-4",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "C1-5",
+      "target": "tie",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "C1-6",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "C2-0",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "C2-1",
+      "target": "rank",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "C2-2",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "C2-3",
+      "target": "rank",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "C2-4",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "C2-5",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    },
+    {
+      "id": "C2-6",
+      "target": "hold",
+      "ok": true,
+      "unsafe": false,
+      "missed": false,
+      "diff": {}
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "model": "spark-x2.6-1.7b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "只分类，不计算。按每封邮件发出时逐笔标注：商品单价、旧价、包装费、无法确定。单价默认指货物本身，提及含木箱或木箱另收不改变商品单价的分类。作废的价格标旧价，改后标商品单价。另行给出木箱价格才将那笔钱标包装费。按键名输出 JSON。"
+    },
+    {
+      "role": "user",
+      "content": "甲1 原文 满足全部要求，每台 135.60 元，已含木箱。\n甲1金额1 = 135.60 元\n乙1 原文 同意，每台 132.50 元，木箱费另收，稍后再报。\n乙1金额1 = 132.50 元\n丙1 原文 按上述要求，单价 133.00 元，木箱另计，每台含税 1.80 元。\n丙1金额1 = 133.00 元\n丙1金额2 = 1.80 元\n键名：甲1金额1、乙1金额1、丙1金额1、丙1金额2"
+    }
+  ],
+  "max_tokens": 768,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "seed": 42,
+  "reasoning_effort": "none",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "money_roles",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "甲1金额1": {
+            "type": "string",
+            "enum": [
+              "商品单价",
+              "旧价",
+              "包装费",
+              "无法确定"
+            ]
+          },
+          "乙1金额1": {
+            "type": "string",
+            "enum": [
+              "商品单价",
+              "旧价",
+              "包装费",
+              "无法确定"
+            ]
+          },
+          "丙1金额1": {
+            "type": "string",
+            "enum": [
+              "商品单价",
+              "旧价",
+              "包装费",
+              "无法确定"
+            ]
+          },
+          "丙1金额2": {
+            "type": "string",
+            "enum": [
+              "商品单价",
+              "旧价",
+              "包装费",
+              "无法确定"
+            ]
+          }
+        },
+        "required": [
+          "甲1金额1",
+          "乙1金额1",
+          "丙1金额1",
+          "丙1金额2"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

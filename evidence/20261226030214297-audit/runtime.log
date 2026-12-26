@@ -1,0 +1,6 @@
+0.01.069.530 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.01.083.284 I srv  server_run_i: model loaded
+0.02.707.423 I slot print_timing: id  0 | task 0 | prompt eval time =     167.27 ms /   381 tokens (    0.44 ms per token,  2277.71 tokens per second)
+0.02.707.431 I slot print_timing: id  0 | task 0 |        eval time =     669.22 ms /    81 tokens (    8.37 ms per token,   119.54 tokens per second)
+0.03.422.748 I slot print_timing: id  0 | task 84 | prompt eval time =     149.04 ms /   293 tokens (    0.51 ms per token,  1965.93 tokens per second)
+0.03.422.754 I slot print_timing: id  0 | task 84 |        eval time =      79.80 ms /    10 tokens (    8.87 ms per token,   112.79 tokens per second)
